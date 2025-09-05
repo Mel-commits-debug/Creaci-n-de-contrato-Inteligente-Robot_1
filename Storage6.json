@@ -1,0 +1,353 @@
+[
+	{
+		"inputs": [],
+		"stateMutability": "nonpayable",
+		"type": "constructor"
+	},
+	{
+		"anonymous": false,
+		"inputs": [
+			{
+				"indexed": true,
+				"internalType": "uint256",
+				"name": "id",
+				"type": "uint256"
+			},
+			{
+				"indexed": false,
+				"internalType": "int32",
+				"name": "x_mm",
+				"type": "int32"
+			},
+			{
+				"indexed": false,
+				"internalType": "int32",
+				"name": "y_mm",
+				"type": "int32"
+			},
+			{
+				"indexed": false,
+				"internalType": "int32",
+				"name": "theta_mrad",
+				"type": "int32"
+			},
+			{
+				"indexed": false,
+				"internalType": "string",
+				"name": "message",
+				"type": "string"
+			}
+		],
+		"name": "CoordinateMatched",
+		"type": "event"
+	},
+	{
+		"anonymous": false,
+		"inputs": [
+			{
+				"indexed": true,
+				"internalType": "uint256",
+				"name": "id",
+				"type": "uint256"
+			},
+			{
+				"indexed": false,
+				"internalType": "int32",
+				"name": "expected_x_mm",
+				"type": "int32"
+			},
+			{
+				"indexed": false,
+				"internalType": "int32",
+				"name": "expected_y_mm",
+				"type": "int32"
+			},
+			{
+				"indexed": false,
+				"internalType": "int32",
+				"name": "expected_theta_mrad",
+				"type": "int32"
+			},
+			{
+				"indexed": false,
+				"internalType": "int32",
+				"name": "current_x_mm",
+				"type": "int32"
+			},
+			{
+				"indexed": false,
+				"internalType": "int32",
+				"name": "current_y_mm",
+				"type": "int32"
+			},
+			{
+				"indexed": false,
+				"internalType": "int32",
+				"name": "current_theta_mrad",
+				"type": "int32"
+			},
+			{
+				"indexed": false,
+				"internalType": "string",
+				"name": "message",
+				"type": "string"
+			}
+		],
+		"name": "CoordinateMismatched",
+		"type": "event"
+	},
+	{
+		"anonymous": false,
+		"inputs": [
+			{
+				"indexed": true,
+				"internalType": "uint256",
+				"name": "id",
+				"type": "uint256"
+			},
+			{
+				"indexed": false,
+				"internalType": "string",
+				"name": "title",
+				"type": "string"
+			},
+			{
+				"indexed": false,
+				"internalType": "int32",
+				"name": "x_mm",
+				"type": "int32"
+			},
+			{
+				"indexed": false,
+				"internalType": "int32",
+				"name": "y_mm",
+				"type": "int32"
+			},
+			{
+				"indexed": false,
+				"internalType": "int32",
+				"name": "theta_mrad",
+				"type": "int32"
+			}
+		],
+		"name": "CoordinateSaved",
+		"type": "event"
+	},
+	{
+		"anonymous": false,
+		"inputs": [
+			{
+				"indexed": false,
+				"internalType": "string",
+				"name": "turtlebotName",
+				"type": "string"
+			},
+			{
+				"indexed": false,
+				"internalType": "uint256",
+				"name": "stops",
+				"type": "uint256"
+			},
+			{
+				"indexed": false,
+				"internalType": "uint256",
+				"name": "totalCoordinates",
+				"type": "uint256"
+			},
+			{
+				"indexed": false,
+				"internalType": "int32",
+				"name": "final_x_mm",
+				"type": "int32"
+			},
+			{
+				"indexed": false,
+				"internalType": "int32",
+				"name": "final_y_mm",
+				"type": "int32"
+			},
+			{
+				"indexed": false,
+				"internalType": "int32",
+				"name": "final_theta_mrad",
+				"type": "int32"
+			},
+			{
+				"indexed": false,
+				"internalType": "string",
+				"name": "message",
+				"type": "string"
+			}
+		],
+		"name": "FinalReport",
+		"type": "event"
+	},
+	{
+		"anonymous": false,
+		"inputs": [
+			{
+				"indexed": false,
+				"internalType": "string",
+				"name": "name",
+				"type": "string"
+			},
+			{
+				"indexed": false,
+				"internalType": "uint256",
+				"name": "identifier",
+				"type": "uint256"
+			},
+			{
+				"indexed": false,
+				"internalType": "string",
+				"name": "description",
+				"type": "string"
+			},
+			{
+				"indexed": false,
+				"internalType": "address",
+				"name": "configurator",
+				"type": "address"
+			}
+		],
+		"name": "TurtlebotConfigured",
+		"type": "event"
+	},
+	{
+		"inputs": [],
+		"name": "getAllIds",
+		"outputs": [
+			{
+				"internalType": "uint256[]",
+				"name": "",
+				"type": "uint256[]"
+			}
+		],
+		"stateMutability": "view",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
+				"internalType": "uint256",
+				"name": "_taskId",
+				"type": "uint256"
+			}
+		],
+		"name": "getCoordinate",
+		"outputs": [
+			{
+				"internalType": "uint256",
+				"name": "id",
+				"type": "uint256"
+			},
+			{
+				"internalType": "string",
+				"name": "title",
+				"type": "string"
+			},
+			{
+				"internalType": "int32",
+				"name": "x_mm",
+				"type": "int32"
+			},
+			{
+				"internalType": "int32",
+				"name": "y_mm",
+				"type": "int32"
+			},
+			{
+				"internalType": "int32",
+				"name": "theta_mrad",
+				"type": "int32"
+			}
+		],
+		"stateMutability": "view",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
+				"internalType": "string",
+				"name": "_title",
+				"type": "string"
+			},
+			{
+				"internalType": "int32",
+				"name": "_x_mm",
+				"type": "int32"
+			},
+			{
+				"internalType": "int32",
+				"name": "_y_mm",
+				"type": "int32"
+			},
+			{
+				"internalType": "int32",
+				"name": "_theta_mrad",
+				"type": "int32"
+			}
+		],
+		"name": "setCoordinate",
+		"outputs": [
+			{
+				"internalType": "uint256",
+				"name": "",
+				"type": "uint256"
+			}
+		],
+		"stateMutability": "nonpayable",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
+				"internalType": "string",
+				"name": "_name",
+				"type": "string"
+			},
+			{
+				"internalType": "uint256",
+				"name": "_identifier",
+				"type": "uint256"
+			},
+			{
+				"internalType": "string",
+				"name": "_description",
+				"type": "string"
+			}
+		],
+		"name": "setTurtlebotInfo",
+		"outputs": [],
+		"stateMutability": "nonpayable",
+		"type": "function"
+	},
+	{
+		"inputs": [],
+		"name": "turtlebot",
+		"outputs": [
+			{
+				"internalType": "string",
+				"name": "name",
+				"type": "string"
+			},
+			{
+				"internalType": "uint256",
+				"name": "identifier",
+				"type": "uint256"
+			},
+			{
+				"internalType": "string",
+				"name": "description",
+				"type": "string"
+			},
+			{
+				"internalType": "address",
+				"name": "configurator",
+				"type": "address"
+			}
+		],
+		"stateMutability": "view",
+		"type": "function"
+	}
+]

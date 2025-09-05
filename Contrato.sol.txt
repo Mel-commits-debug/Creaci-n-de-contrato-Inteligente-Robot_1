@@ -1,0 +1,150 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+/// @title TurtlebotNavigator
+/// @notice Almacena información del TurtleBot y un conjunto de coordenadas (en enteros fijos: mm y mrad).
+///         Los eventos se emiten desde funciones específicas para registrar coincidencias, no coincidencias y reporte final.
+contract TurtlebotNavigator {
+
+    // ====== Tipos de datos ======
+    struct Turtlebot {
+        string name;           // Nombre del turtlebot
+        uint256 identifier;    // Número de identificación del turtlebot
+        string description;    // Descripción
+        address configurator;  // Address de la persona que configura al turtlebot (dueño)
+    }
+
+    struct Coordinate {
+        uint256 id;      // ID de la coordenada
+        string title;    // Nombre o etiqueta opcional
+        int32 x_mm;      // X en milímetros
+        int32 y_mm;      // Y en milímetros
+        int32 theta_mrad;// Ángulo en milirradianes
+    }
+
+    // ====== Estado ======
+    Turtlebot public turtlebot;                 // Info del robot
+    uint256[] private coordinateIds;            // Listado de IDs de coordenadas
+    address private owner;                      // Propietario del contrato
+    uint256 private taskCounter;                // Contador de coordenadas registradas
+
+    // ====== Mapping ======
+    mapping(uint256 => Coordinate) private coordinates; // id => coordenada
+    mapping(uint256 => bool) private idStored;          // control de unicidad de ids
+
+    // ====== Eventos ======
+    event TurtlebotConfigured(string name, uint256 identifier, string description, address configurator);
+    event CoordinateSaved(uint256 indexed id, string title, int32 x_mm, int32 y_mm, int32 theta_mrad);
+
+    event CoordinateMatched(
+        uint256 indexed id,
+        int32 x_mm, int32 y_mm, int32 theta_mrad,
+        string message
+    );
+
+    event CoordinateMismatched(
+        uint256 indexed id,
+        int32 expected_x_mm, int32 expected_y_mm, int32 expected_theta_mrad,
+        int32 current_x_mm,  int32 current_y_mm,  int32 current_theta_mrad,
+        string message
+    );
+
+    event FinalReport(
+        string turtlebotName,
+        uint256 stops,
+        uint256 totalCoordinates,
+        int32 final_x_mm,
+        int32 final_y_mm,
+        int32 final_theta_mrad,
+        string message
+    );
+
+    // ====== Modificadores ======
+    modifier onlyOwner() {
+        require(msg.sender == owner, "Solo el propietario puede ejecutar esta funcion");
+        _;
+    }
+
+    modifier taskExists(uint256 _taskId) {
+        require(_taskId > 0 && _taskId <= taskCounter, "La coordenada no existe");
+        _;
+    }
+
+    // ====== Constructor ======
+    constructor() {
+        owner = msg.sender;
+        taskCounter = 0;
+    }
+
+    // ====== Funciones principales ======
+
+    /// @notice Configura/actualiza la información del TurtleBot.
+    function setTurtlebotInfo(
+        string calldata _name,
+        uint256 _identifier,
+        string calldata _description
+    ) public onlyOwner {
+        if (turtlebot.configurator == address(0)) {
+            turtlebot.configurator = msg.sender;
+        } else {
+            require(msg.sender == turtlebot.configurator, "No autorizado para actualizar info");
+        }
+
+        turtlebot.name = _name;
+        turtlebot.identifier = _identifier;
+        turtlebot.description = _description;
+
+        emit TurtlebotConfigured(_name, _identifier, _description, turtlebot.configurator);
+    }
+
+    /// @notice Guarda una nueva coordenada (ID autoincremental).
+    function setCoordinate(
+        string calldata _title,
+        int32 _x_mm,
+        int32 _y_mm,
+        int32 _theta_mrad
+    ) public onlyOwner returns (uint256) {
+        taskCounter++;
+
+        Coordinate memory newCoord = Coordinate({
+            id: taskCounter,
+            title: _title,
+            x_mm: _x_mm,
+            y_mm: _y_mm,
+            theta_mrad: _theta_mrad
+        });
+
+        coordinates[taskCounter] = newCoord;
+
+        if (!idStored[taskCounter]) {
+            coordinateIds.push(taskCounter);
+            idStored[taskCounter] = true;
+        }
+
+        emit CoordinateSaved(taskCounter, _title, _x_mm, _y_mm, _theta_mrad);
+        return taskCounter;
+    }
+
+    /// @notice Obtiene una coordenada por ID.
+    function getCoordinate(uint256 _taskId) public view taskExists(_taskId) returns (
+        uint256 id,
+        string memory title,
+        int32 x_mm,
+        int32 y_mm,
+        int32 theta_mrad
+    ) {
+        Coordinate memory coordinate = coordinates[_taskId];
+        return (
+            coordinate.id,
+            coordinate.title,
+            coordinate.x_mm,
+            coordinate.y_mm,
+            coordinate.theta_mrad
+        );
+    }
+
+    /// @notice Devuelve la lista de IDs cargados.
+    function getAllIds() external view returns (uint256[] memory) {
+        return coordinateIds;
+    }
+}
